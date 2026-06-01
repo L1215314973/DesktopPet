@@ -1,0 +1,9 @@
+{
+  "ai_provider": "deepseek",
+  "pet_size": 97,
+  "auto_start": false,
+  "notes_dir": "d:\\daima\\vscode_\\.vscode\\DesktopPet\\data\\notes",
+  "character": "luoxiaohei",
+  "font_family": "Microsoft YaHei",
+  "font_size": 11
+}
