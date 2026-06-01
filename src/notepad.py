@@ -9,15 +9,13 @@ from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QTextEdit, QMenu,
                               QFormLayout, QHBoxLayout,
                               QPushButton, QSpinBox,
                               QDateTimeEdit)
-from PyQt5.QtCore import Qt, QTimer, QDateTime, pyqtSignal
+from PyQt5.QtCore import Qt, QTimer, QDateTime
 from PyQt5.QtGui import QFont
 from config import DATA_DIR
 
 
 class Notepad(QWidget):
     """记事本窗口"""
-
-    reminder_set = pyqtSignal(str, int)  # 提醒信号（内容，提前分钟数）
 
     def __init__(self, parent=None, config_file=None):
         super().__init__(parent)

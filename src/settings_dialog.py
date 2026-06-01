@@ -8,8 +8,19 @@ from PyQt5.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QLabel,
                               QGroupBox, QFormLayout, QCheckBox,
                               QScrollArea, QWidget)
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QFontDatabase
+from PyQt5.QtGui import QFontDatabase, QKeySequence
 from config import DATA_DIR, PROJECT_ROOT
+
+
+class _NoCopyLineEdit(QLineEdit):
+    """禁止复制/剪切的输入框，用于 API Key 等敏感信息"""
+    def keyPressEvent(self, event):
+        if event.matches(QKeySequence.Copy) or event.matches(QKeySequence.Cut):
+            return
+        super().keyPressEvent(event)
+
+    def contextMenuEvent(self, event):
+        pass  # 阻止右键菜单（含复制/粘贴/剪切等）
 
 APP_NAME = "DesktopPet"
 REG_RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -47,7 +58,7 @@ class SettingsDialog(QDialog):
         # API Key 输入（加密存储）
         from src.crypto_utils import load_api_keys
         stored_keys = load_api_keys()
-        self.api_key_input = QLineEdit()
+        self.api_key_input = _NoCopyLineEdit()
         current_provider = self.provider_combo.currentText()
         self.api_key_input.setText(stored_keys.get(current_provider, ""))
         self.api_key_input.setEchoMode(QLineEdit.Password)

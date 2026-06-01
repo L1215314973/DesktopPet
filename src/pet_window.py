@@ -492,17 +492,20 @@ class PetWindow(QWidget):
         # 隐藏1：30分钟没动，50%概率，冷却30分钟
         if (idle_time >= 1800
                 and now - self.hidden_cooldowns[1] >= 1800):
-            self._try_trigger_hidden(1, 0.5)
+            if self._try_trigger_hidden(1, 0.5):
+                return
 
         # 隐藏3：心情<50，50%概率，冷却30分钟
-        elif (mood < 50
+        if (mood < 50
                 and now - self.hidden_cooldowns[3] >= 1800):
-            self._try_trigger_hidden(3, 0.5)
+            if self._try_trigger_hidden(3, 0.5):
+                return
 
         # 隐藏4：10%<饱食<40%，50%概率，冷却10分钟
-        elif (10 < hunger < 40
+        if (10 < hunger < 40
                 and now - self.hidden_cooldowns[4] >= 600):
-            self._try_trigger_hidden(4, 0.5)
+            if self._try_trigger_hidden(4, 0.5):
+                return
 
     def update_animation(self):
         """更新动画"""

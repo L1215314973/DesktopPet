@@ -5,7 +5,7 @@ import os
 from datetime import datetime, timedelta
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton,
                               QDialog, QListWidget, QListWidgetItem, QMessageBox,
-                              QInputDialog, QMenu, QTextEdit)
+                              QInputDialog, QMenu, QAction, QTextEdit)
 from PyQt5.QtCore import Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QPainter, QColor, QFont, QPainterPath, QPen
 from config import DATA_DIR
@@ -213,17 +213,17 @@ class ReminderBubble(QWidget):
     def init_ui(self):
         """初始化界面"""
         # 主容器
-        container = QWidget(self)
-        container.setStyleSheet("""
+        self.container = QWidget(self)
+        self.container.setStyleSheet("""
             QWidget {
                 background-color: rgba(255, 255, 255, 230);
                 border-radius: 10px;
                 border: 2px solid #FFB6C1;
             }
         """)
-        container.setGeometry(0, 0, self.width(), self.height())
+        self.container.setGeometry(0, 0, self.width(), self.height())
 
-        layout = QVBoxLayout(container)
+        layout = QVBoxLayout(self.container)
         layout.setContentsMargins(12, 12, 12, 12)
 
         # 提醒内容
@@ -271,10 +271,8 @@ class ReminderBubble(QWidget):
 
     def resizeEvent(self, event):
         """窗口大小变化时容器跟随"""
-        if hasattr(self, 'children'):
-            for child in self.findChildren(QWidget):
-                if isinstance(child, QWidget) and child != self:
-                    child.setGeometry(0, 0, event.size().width(), event.size().height())
+        if hasattr(self, 'container'):
+            self.container.setGeometry(0, 0, event.size().width(), event.size().height())
         super().resizeEvent(event)
 
     def paintEvent(self, event):

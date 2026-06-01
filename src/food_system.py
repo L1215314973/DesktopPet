@@ -2,7 +2,7 @@
 
 import os
 import random
-from PyQt5.QtWidgets import QWidget, QMenu, QAction
+from PyQt5.QtWidgets import QWidget
 from PyQt5.QtCore import Qt, QTimer, QPoint, pyqtSignal
 from PyQt5.QtGui import QPainter, QColor, QPixmap, QFont
 
@@ -176,18 +176,3 @@ class FoodManager(QWidget):
     def on_food_eaten(self, food_type):
         """食物被吃掉"""
         self.fed_signal.emit()
-
-    def show_food_menu(self, pos):
-        """显示食物选择菜单"""
-        menu = QMenu(self.pet_window)
-
-        for food_type, info in FOOD_TYPES.items():
-            action = QAction(f"{info['name']}", menu)
-            action.triggered.connect(lambda checked, ft=food_type: self.feed_specific(ft))
-            menu.addAction(action)
-
-        menu.exec_(self.pet_window.mapToGlobal(pos))
-
-    def feed_specific(self, food_type):
-        """投喂特定食物"""
-        self.pet_window.feed_pet(food_type)

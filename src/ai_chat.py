@@ -109,7 +109,7 @@ class AIChat:
         messages.extend(self.history)
 
         try:
-            response = self._call_api(messages)
+            response = self._call_openai(messages)
             self.history.append({"role": "assistant", "content": response})
             return response
 
@@ -137,13 +137,6 @@ class AIChat:
                 self.history.pop()
             return f"呜...出了点问题: {str(e)}"
 
-    def _call_api(self, messages):
-        """调用AI API（根据协议选择调用方式）"""
-        if self.protocol == "anthropic":
-            return self._call_anthropic(messages)
-        else:
-            return self._call_openai(messages)
-
     def _call_openai(self, messages):
         """调用OpenAI兼容API"""
         url = f"{self.api_url}/chat/completions"
@@ -166,38 +159,6 @@ class AIChat:
         result = response.json()
         message = result["choices"][0]["message"]
         return message.get("content", "")
-
-    def _call_anthropic(self, messages):
-        """调用Anthropic兼容API"""
-        url = f"{self.api_url}/v1/messages"
-
-        headers = {
-            "Content-Type": "application/json",
-            "x-api-key": self.api_key,
-            "anthropic-version": "2023-06-01"
-        }
-
-        # 提取系统提示
-        system = ""
-        user_messages = []
-        for msg in messages:
-            if msg["role"] == "system":
-                system = msg["content"]
-            else:
-                user_messages.append(msg)
-
-        data = {
-            "model": self.model,
-            "max_tokens": self.max_tokens,
-            "system": system,
-            "messages": user_messages
-        }
-
-        response = requests.post(url, headers=headers, json=data, timeout=30)
-        response.raise_for_status()
-
-        result = response.json()
-        return result["content"][0]["text"]
 
     def clear_history(self):
         """清空聊天历史"""
